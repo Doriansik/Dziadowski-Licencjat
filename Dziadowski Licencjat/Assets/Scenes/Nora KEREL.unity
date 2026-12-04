@@ -542,6 +542,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -106.955
       objectReference: {fileID: 0}
+    - target: {fileID: 1538207044285003275, guid: 629c1954f06801e4a89f0ec39d4aadc7, type: 3}
+      propertyPath: m_BoneTransforms.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3678092762422965934, guid: 629c1954f06801e4a89f0ec39d4aadc7, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7958867
