@@ -24,6 +24,8 @@ public class EnemyTurnAction : IGameAction
     {
         EnemyMove currentMove = enemy.CurrentMove;
 
+        enemy.NotifyMovePerformed(currentMove.intentType);
+
         if (currentMove.intentType == EnemyIntentType.Attack || currentMove.intentType == EnemyIntentType.SpecialAttack)
         {
             ExecuteAttack(currentMove);

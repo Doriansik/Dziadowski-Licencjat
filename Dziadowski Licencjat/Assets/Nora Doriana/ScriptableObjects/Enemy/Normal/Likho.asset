@@ -13,8 +13,16 @@ MonoBehaviour:
   m_Name: Likho
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   enemyName: Licho
-  enemySprite: {fileID: 0}
+  enemyPrefab: {fileID: 4586452604370580641, guid: 7f7b1b84b90657147af5424b08426102, type: 3}
   enemyTier: 0
   AIMode: 0
   maxHealth: 100
-  possibleMoves: []
+  possibleMoves:
+  - intentType: 0
+    value: 1
+    hitCount: 0
+    statusType: 0
+  - intentType: 0
+    value: 1
+    hitCount: 0
+    statusType: 0

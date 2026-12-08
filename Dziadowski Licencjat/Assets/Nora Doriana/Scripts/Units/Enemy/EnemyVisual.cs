@@ -1,16 +1,17 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class EnemyVisual : MonoBehaviour
 {
     [SerializeField] private EnemyManager enemyManager;
-    [SerializeField] private Image enemyImage;
+    [SerializeField] private Transform spawnPoint;
+
+    private GameObject currentEnemyObject;
 
     private void OnEnable()
     {
         if (enemyManager != null)
         {
-            enemyManager.OnEnemySpawned += UpdateEnemySprite;
+            enemyManager.OnEnemySpawned += SpawnEnemyVisual;
         }
     }
 
@@ -18,13 +19,29 @@ public class EnemyVisual : MonoBehaviour
     {
         if (enemyManager != null)
         {
-            enemyManager.OnEnemySpawned -= UpdateEnemySprite;
+            enemyManager.OnEnemySpawned -= SpawnEnemyVisual;
         }
     }
 
-    private void UpdateEnemySprite(EnemyInstance enemyInstance)
+    private void SpawnEnemyVisual(EnemyInstance enemyInstance)
     {
-        enemyImage.sprite = enemyInstance.BaseEnemy.enemySprite;
-        enemyImage.SetNativeSize();
+        if (currentEnemyObject != null)
+        {
+            Destroy(currentEnemyObject);
+        }
+
+        if (enemyInstance.BaseEnemy.enemyPrefab == null)
+        {
+            return;
+        }
+
+        Transform targetParent = spawnPoint != null ? spawnPoint : transform;
+        currentEnemyObject = Instantiate(enemyInstance.BaseEnemy.enemyPrefab, targetParent.position, Quaternion.identity, targetParent);
+
+        EnemyAnimator enemyAnimator = currentEnemyObject.GetComponentInChildren<EnemyAnimator>();
+        if (enemyAnimator != null)
+        {
+            enemyAnimator.Bind(enemyInstance);
+        }
     }
 }

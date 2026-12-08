@@ -6,6 +6,7 @@ public class EnemyInstance
     private const int InitialSequenceIndex = 0;
     private const int InitialRepeatCount = 1;
     private const int SequenceStep = 1;
+    private const int MinimumDamageThreshold = 0;
 
     public EnemySO BaseEnemy { get; private set; }
     public int CurrentHealth { get; private set; }
@@ -18,6 +19,8 @@ public class EnemyInstance
     public event Action<int, int> OnHealthChanged;
     public event Action<int> OnBlockChanged;
     public event Action<EnemyMove> OnIntentChanged;
+    public event Action<EnemyIntentType> OnMovePerformed;
+    public event Action OnHit;
     public event Action OnDied;
 
     public EnemyInstance(EnemySO baseEnemy)
@@ -44,6 +47,11 @@ public class EnemyInstance
         PreviousMove = nextMove;
         CurrentMove = nextMove;
         OnIntentChanged?.Invoke(CurrentMove);
+    }
+
+    public void NotifyMovePerformed(EnemyIntentType intentType)
+    {
+        OnMovePerformed?.Invoke(intentType);
     }
 
     public void AdvanceSequenceIndex(int totalMovesCount)
@@ -77,6 +85,12 @@ public class EnemyInstance
         {
             CurrentBlock -= amount;
             OnBlockChanged?.Invoke(CurrentBlock);
+
+            if (amount > MinimumDamageThreshold)
+            {
+                OnHit?.Invoke();
+            }
+
             return;
         }
 
@@ -97,6 +111,7 @@ public class EnemyInstance
         else
         {
             OnHealthChanged?.Invoke(CurrentHealth, BaseEnemy.maxHealth);
+            OnHit?.Invoke();
         }
     }
 
