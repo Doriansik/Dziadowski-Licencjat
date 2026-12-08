@@ -18,7 +18,7 @@ public enum EnemyAIMode
 public class EnemySO : ScriptableObject
 {
     public string enemyName;
-    public Sprite enemySprite;
+    public GameObject enemyPrefab;
     public EnemyTier enemyTier;
     public EnemyAIMode AIMode;
     public int maxHealth;
