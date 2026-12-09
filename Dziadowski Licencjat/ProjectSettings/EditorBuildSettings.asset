@@ -6,6 +6,24 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MapGenerator.unity
+    guid: addfc5c6eb2ebbb459f1887c44997f37
+  - enabled: 1
+    path: "Assets/Scenes/Sceny pokoj\xF3w mapy/Combat_Scene.unity"
+    guid: f1b25c49326f5514fb46a6c11be54421
+  - enabled: 1
+    path: "Assets/Scenes/Sceny pokoj\xF3w mapy/Event_Scene.unity"
+    guid: eaf26271e704fe14da10d4456036bd5d
+  - enabled: 1
+    path: "Assets/Scenes/Sceny pokoj\xF3w mapy/Sklep_Scene.unity"
+    guid: 0302f1c70da9060448ff9d7c01ff8724
+  - enabled: 1
+    path: "Assets/Scenes/Sceny pokoj\xF3w mapy/Zerca_Scene.unity"
+    guid: 9e81ebde2ae37054981cb9397f817f7b
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 72390397de7e2824c9ef16df669fa6ad
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   m_configObjects:
