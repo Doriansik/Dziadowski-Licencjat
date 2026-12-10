@@ -54,8 +54,18 @@ namespace Map
         {
             ClearView();
 
-            currentMap = MapGenerator.GetMap(config);
-            if (currentMap == null) return;
+            if (RunManager.Instance != null && RunManager.Instance.CurrentMap != null)
+            {
+                currentMap = RunManager.Instance.CurrentMap;
+            }
+            else
+            {
+                currentMap = MapGenerator.GetMap(config);
+                if (currentMap == null) return; 
+
+                if (RunManager.Instance != null)
+                    RunManager.Instance.CurrentMap = currentMap;
+            }
 
             //zwieksza wysokosc contentu aby zmiescily sie wszystkie pietra
             float totalHeight = (config.totalFloors + 2) * config.ySpacing;
@@ -120,6 +130,9 @@ namespace Map
 
         private void InitializePlayerPosition()
         {
+            if (RunManager.Instance.CurrentNode != null)
+                return;
+
             //jesli gracz jest na poczatku gry: odblokuj pietro 0
             foreach (var nodeView in nodeViews.Where(v => v.Node.point.y == 0))
             {

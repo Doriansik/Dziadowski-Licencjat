@@ -8,6 +8,7 @@ public class RunManager : MonoBehaviour
 
     public Map.Node CurrentNode { get; private set; }
     public int CurrentFloor { get; private set; } = -1;
+    public Map.Map CurrentMap { get; set; }
 
     private void Awake()
     {
@@ -24,7 +25,7 @@ public class RunManager : MonoBehaviour
     {
         CurrentNode = node;
         CurrentFloor = node.point.y;
-        Debug.Log($"wejście do pokoju: piętro {node.point.y}, kolumna {node.point.x}, typ: {node.nodeType}");
+        Debug.Log($"wejście do pokoju: {node.nodeType}");
 
         switch (node.nodeType)
         {
@@ -51,6 +52,7 @@ public class RunManager : MonoBehaviour
     {
         CurrentNode = null;
         CurrentFloor = -1;
+        CurrentMap = null;
         Debug.Log("mapa została zresetowana.");
     }
 }
